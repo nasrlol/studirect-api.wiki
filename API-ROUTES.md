@@ -22,18 +22,22 @@
 | PUT    | /companies/{id}        | Update company by ID   |
 | DELETE | /companies/{id}        | Delete company by ID   |
 
+> De POST /companies verstuurd een mail naar het bedrijf met hun voorgemaakt wachtwoord.
+
 ---
 
 ### Appointment Routes
 
 | Method | URI                      | Description              |
 |--------|--------------------------|--------------------------|
-| GET    | /appointments            | Get list of appointments |
-| POST   | /appointments            | Create a new appointment |
-| GET    | /appointments/{id}       | Get appointment by ID    |
-| PUT    | /appointments/{id}       | Update appointment by ID |
-| DELETE | /appointments/{id}       | Delete appointment by ID |
+| GET    | '''/appointments'''      | Get list of appointments |
+| POST   | '''/appointments'''      | Create a new appointment |
+| GET    | '''/appointments/{id}''' | Get appointment by ID    |
+| PUT    | '''/appointments/{id}''' | Update appointment by ID |
+| DELETE | '''/appointments/{id}''' | Delete appointment by ID |
 
+
+> Als er een appointment wordt gemaakt word er een mail verstuurd naar de student.
 ---
 
 ###  Connection Routes
