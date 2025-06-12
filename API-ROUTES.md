@@ -1,10 +1,3 @@
-###  Mail Routes
-
-| Method | URI                       | Description                        |
-|--------|---------------------------|------------------------------------|
-| POST   | /mail/students/{id}       | Send verification email to student |
-| POST   | /mail/companies/{id}      | Send password email to company     |
-
 ---
 
 ###  Student Routes
