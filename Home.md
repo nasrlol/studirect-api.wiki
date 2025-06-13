@@ -6,7 +6,7 @@
 
 <p class="p1">Hieronder is een goede aanvulling op je <span class="s1">studirect-api</span> wiki. Ik splits het op in logische secties die je kan toevoegen per stuk. Deze structuur helpt om nieuwe developers snel op weg te helpen en het project overzichtelijk te houden:</p>
 <p class="p2"><span class="s2"><hr></span></p>
-<p class="p2"><span class="s2"><h2><b>📘 Inhoudstafel</b></h2></span></p>
+<p class="p2"><span class="s2"><h2><b>Inhoudstafel</b></h2></span></p>
 <p class="p2"><span class="s2"><ol start="1"><li>
 <p class="p1"><a href="#beschrijving">Beschrijving</a></p>
 </li><li>
@@ -31,11 +31,11 @@
 <p class="p1"><a href="#toekomstige-features">Toekomstige features</a></p>
 </li></ol></span></p>
 <p class="p2"><span class="s2"><hr></span></p>
-<p class="p2"><span class="s2"><h2><b>🧩 Beschrijving</b></h2></span></p>
+<p class="p2"><span class="s2"><h2><b>Beschrijving</b></h2></span></p>
 <p class="p3"><br></p>
 <p class="p1"><span class="s3"><b>Studirect API</b></span> is de backend van een matchmakingplatform tussen studenten en bedrijven. Studenten kunnen speeddates plannen met bedrijven via een frontend (buiten deze repo), en dit wordt beheerd via deze Laravel API.</p>
 <p class="p2"><span class="s2"><hr></span></p>
-<p class="p2"><span class="s2"><h2><b>🛠️ Technologieën</b></h2></span></p>
+<p class="p2"><span class="s2"><h2><b>Technologieën</b></h2></span></p>
 <p class="p2"><span class="s2"><ul><li>
 <p class="p1">Laravel 10 (PHP 8.2)</p>
 </li><li>
@@ -360,7 +360,3 @@ Toekomstige features
 	•	Admin-dashboard
 	•	Notificatiesysteem
 	•	Automatische matching tussen student en bedrijf
-
-⸻
-
-Laat me weten als je hiervan delen direct wil integreren in een README of .wiki pagina’s per sectie.
