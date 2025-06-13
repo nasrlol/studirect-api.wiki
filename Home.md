@@ -4,7 +4,11 @@
 </head>
 <body>
 
-<p class="p1">Hieronder is een goede aanvulling op je <span class="s1">studirect-api</span> wiki. Ik splits het op in logische secties die je kan toevoegen per stuk. Deze structuur helpt om nieuwe developers snel op weg te helpen en het project overzichtelijk te houden:</p>
+<p class="p1">Hier is de volledige versie van je tekst <span class="s1"><b>zonder emojis</b></span>, opgeschoond en netjes gestructureerd in Markdown-stijl. Je kan dit zo in je GitHub wiki of README.md plakken.</p>
+<p class="p2"><span class="s2"><hr></span></p>
+<p class="p2"><span class="s2"><h1><b>studirect-api Wiki</b></h1></span></p>
+<p class="p3"><br></p>
+<p class="p1">Hieronder is een goede aanvulling op je studirect-api wiki. Ik splits het op in logische secties die je kan toevoegen per stuk. Deze structuur helpt om nieuwe developers snel op weg te helpen en het project overzichtelijk te houden.</p>
 <p class="p2"><span class="s2"><hr></span></p>
 <p class="p2"><span class="s2"><h2><b>Inhoudstafel</b></h2></span></p>
 <p class="p2"><span class="s2"><ol start="1"><li>
@@ -33,7 +37,7 @@
 <p class="p2"><span class="s2"><hr></span></p>
 <p class="p2"><span class="s2"><h2><b>Beschrijving</b></h2></span></p>
 <p class="p3"><br></p>
-<p class="p1"><span class="s3"><b>Studirect API</b></span> is de backend van een matchmakingplatform tussen studenten en bedrijven. Studenten kunnen speeddates plannen met bedrijven via een frontend (buiten deze repo), en dit wordt beheerd via deze Laravel API.</p>
+<p class="p1"><span class="s1"><b>Studirect API</b></span> is de backend van een matchmakingplatform tussen studenten en bedrijven. Studenten kunnen speeddates plannen met bedrijven via een frontend (buiten deze repo), en dit wordt beheerd via deze Laravel API.</p>
 <p class="p2"><span class="s2"><hr></span></p>
 <p class="p2"><span class="s2"><h2><b>Technologieën</b></h2></span></p>
 <p class="p2"><span class="s2"><ul><li>
@@ -41,7 +45,7 @@
 </li><li>
 <p class="p1">MySQL / MariaDB</p>
 </li><li>
-<p class="p1">Mail (SMTP via Postfix of externe provider)</p>
+<p class="p1">Mail (SMTP via Mailtrap)</p>
 </li><li>
 <p class="p1">RESTful API</p>
 </li><li>
@@ -52,7 +56,7 @@
 <p class="p1">Blade e-mail templates</p>
 </li></ul></span></p>
 <p class="p2"><span class="s2"><hr></span></p>
-<p class="p2"><span class="s2"><h2><b>⚙️ Setup en installatie</b></h2></span></p>
+<p class="p2"><span class="s2"><h2><b>Setup en installatie</b></h2></span></p>
 <p class="p2"><span class="s2"><ol start="1"><li>
 <p class="p1">Clone de repo:</p>
 </li></ol></span></p>
@@ -114,7 +118,7 @@ cd studirect-api</code></pre>
 
 <p class="p1"><br></p>
 <p class="p2"><span class="s1"><hr></span></p>
-<p class="p2"><span class="s1"><h2><b>🔐 Authenticatie</b></h2></span></p>
+<p class="p2"><span class="s1"><h2><b>Authenticatie</b></h2></span></p>
 <p class="p2"><span class="s1"><ul><li>
 <p class="p1">Authenticatie gebeurt voorlopig op basis van e-mail en wachtwoord.</p>
 </li><li>
@@ -125,7 +129,7 @@ cd studirect-api</code></pre>
 <p class="p1">Studenten worden handmatig geverifieerd of automatisch via mail (zie <span class="s1">StudentVerification</span>).</p>
 </li></ul></span></p>
 <p class="p2"><span class="s1"><hr></span></p>
-<p class="p2"><span class="s1"><h2><b>🔄 API Routes</b></h2></span></p>
+<p class="p2"><span class="s1"><h2><b>API Routes</b></h2></span></p>
 <p class="p1"><br></p>
 <p class="p3">Alle routes bevinden zich in <span class="s2">routes/api.php</span>. Belangrijke endpoints:</p>
 <p class="p2"><span class="s1"><ul><li>
@@ -144,11 +148,11 @@ cd studirect-api</code></pre>
 <p class="p1"><br></p>
 <p class="p3">Gebruik <span class="s2">php artisan route:list</span> voor het actuele overzicht.</p>
 <p class="p2"><span class="s1"><hr></span></p>
-<p class="p2"><span class="s1"><h2><b>🧰 Services</b></h2></span></p>
+<p class="p2"><span class="s1"><h2><b>Services</b></h2></span></p>
 <p class="p1"><br></p>
 <p class="p3">Services in <span class="s2">App\Services</span> bevatten herbruikbare logica zoals mailverzending (<span class="s2">MailService</span>), logging (<span class="s2">LogService</span>) en andere bedrijfsregels. Ze scheiden domeinlogica van controllers.</p>
 <p class="p2"><span class="s1"><hr></span></p>
-<p class="p2"><span class="s1"><h2><b>🗃️ Database Modeloverzicht</b></h2></span></p>
+<p class="p2"><span class="s1"><h2><b>Database Modeloverzicht</b></h2></span></p>
 
 
 
@@ -164,7 +168,7 @@ AdminLog | admin_id, action, target_type, severity
 
 
 <p class="p1"><span class="s1"><hr></span></p>
-<p class="p1"><span class="s1"><h2><b>✉️ Mailable templates</b></h2></span></p>
+<p class="p1"><span class="s1"><h2><b>Mailable templates</b></h2></span></p>
 <p class="p2"><br></p>
 <p class="p3">Alle e-mails worden gestuurd vanuit <span class="s2">App\Mail</span>:</p>
 <p class="p1"><span class="s1"><ul><li>
@@ -175,11 +179,11 @@ AdminLog | admin_id, action, target_type, severity
 <p class="p2"><br></p>
 <p class="p3">Gebruik <span class="s2">MailService</span> om mails te versturen vanuit controllers.</p>
 <p class="p1"><span class="s1"><hr></span></p>
-<p class="p1"><span class="s1"><h2><b>📝 Logging</b></h2></span></p>
+<p class="p1"><span class="s1"><h2><b>Logging</b></h2></span></p>
 <p class="p2"><br></p>
 <p class="p3">Er is een <span class="s2">AdminLog</span> model voor audit logging. Bij acties zoals create/delete worden logs opgeslagen met <span class="s2">target_type</span>, <span class="s2">target_id</span>, <span class="s2">severity</span>, enz.</p>
 <p class="p1"><span class="s1"><hr></span></p>
-<p class="p1"><span class="s1"><h2><b>🧪 Seeder &amp; Fakerdata</b></h2></span></p>
+<p class="p1"><span class="s1"><h2><b>Seeder &amp; Fakerdata</b></h2></span></p>
 <p class="p2"><br></p>
 <p class="p3">Seeders bevinden zich in <span class="s2">database/seeders</span>. Je kan fakerdata genereren voor:</p>
 <p class="p1"><span class="s1"><ul><li>
@@ -194,12 +198,10 @@ AdminLog | admin_id, action, target_type, severity
 <p class="p2"><br></p>
 <p class="p3">Gebruik:</p>
 
-
 <pre><code>php artisan db:seed</code></pre>
 
-
 <p class="p1"><span class="s1"><hr></span></p>
-<p class="p1"><span class="s1"><h2><b>🚀 Toekomstige features</b></h2></span></p>
+<p class="p1"><span class="s1"><h2><b>Toekomstige features</b></h2></span></p>
 <p class="p1"><span class="s1"><ul><li>
 <p class="p1">Real-time chat via WebSockets (bijv. Laravel Echo + Pusher)</p>
 </li><li>
@@ -210,10 +212,16 @@ AdminLog | admin_id, action, target_type, severity
 <p class="p1">Automatische matching tussen student en bedrijf</p>
 </li></ul></span></p>
 <p class="p1"><span class="s1"><hr></span></p>
-<p class="p2">Laat me weten als je hiervan delen direct wil integreren in een README of <span class="s2">.wiki</span> pagina’s per sectie.</p>
+<p class="p2">Laat het me weten als je dit ook in aparte <span class="s2">.md</span> bestanden of een gestructureerde Wiki-pagina wil indelen.</p>
 
 </body>
-</html>Hieronder is een goede aanvulling op je studirect-api wiki. Ik splits het op in logische secties die je kan toevoegen per stuk. Deze structuur helpt om nieuwe developers snel op weg te helpen en het project overzichtelijk te houden:
+</html>Hier is de volledige versie van je tekst zonder emojis, opgeschoond en netjes gestructureerd in Markdown-stijl. Je kan dit zo in je GitHub wiki of README.md plakken.
+
+⸻
+
+studirect-api Wiki
+
+Hieronder is een goede aanvulling op je studirect-api wiki. Ik splits het op in logische secties die je kan toevoegen per stuk. Deze structuur helpt om nieuwe developers snel op weg te helpen en het project overzichtelijk te houden.
 
 ⸻
 
@@ -324,7 +332,7 @@ AdminLog	admin_id, action, target_type, severity
 
 ⸻
 
-✉️ Mailable templates
+Mailable templates
 
 Alle e-mails worden gestuurd vanuit App\Mail:
 	•	StudentVerification
@@ -352,11 +360,4 @@ Gebruik:
 
 php artisan db:seed
 
-
 ⸻
-
-Toekomstige features
-	•	Real-time chat via WebSockets (bijv. Laravel Echo + Pusher)
-	•	Admin-dashboard
-	•	Notificatiesysteem
-	•	Automatische matching tussen student en bedrijf
