@@ -73,8 +73,6 @@
 | Method | Endpoint             | Description                          | Request Body Fields                                                                                   | Response         |
 |--------|----------------------|--------------------------------------|--------------------------------------------------------------------------------------------------------|------------------|
 | GET    | `/diplomas`          | Haalt alle diploma's op              | _None_                                                                                                 | List of diplomas |
-| POST   | `/diplomas`          | Maakt een nieuw diploma aan          | `student_id` (int, required)  <br> `type` (string, required) <br> `name` (string, required)            | Created diploma  |
 | GET    | `/diplomas/{id}`     | Haalt één specifiek diploma op       | _None_                                                                                                 | One diploma      |
-| PUT    | `/diplomas/{id}`     | Werkt een diploma gedeeltelijk bij   | `type` (string, optional) <br> `name` (string, optional)                                               | Updated diploma  |
-| DELETE | `/diplomas/{id}`     | Verwijdert een diploma               | _None_                                                                                                 | Success message  |
+
 
