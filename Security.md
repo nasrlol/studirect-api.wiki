@@ -8,4 +8,4 @@ Next, if your application offers an API that will be consumed by third parties, 
 
 If you are building a single-page application (SPA) that will be powered by a Laravel backend, you should use [Laravel Sanctum](https://laravel.com/docs/11.x/sanctum). When using Sanctum, you will either need to [manually implement your own backend authentication routes](https://laravel.com/docs/11.x/authentication#authenticating-users) or utilize [Laravel Fortify](https://laravel.com/docs/11.x/fortify) as a headless authentication backend service that provides routes and controllers for features such as registration, password reset, email verification, and more.
 
-source https://laravel.com/docs/11.x/authentication
+source: https://laravel.com/docs/11.x/authentication
