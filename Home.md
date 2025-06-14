@@ -4,11 +4,6 @@
 </head>
 <body>
 
-<p class="p1">Hier is de volledige versie van je tekst <span class="s1"><b>zonder emojis</b></span>, opgeschoond en netjes gestructureerd in Markdown-stijl. Je kan dit zo in je GitHub wiki of README.md plakken.</p>
-<p class="p2"><span class="s2"><hr></span></p>
-<p class="p2"><span class="s2"><h1><b>studirect-api Wiki</b></h1></span></p>
-<p class="p3"><br></p>
-<p class="p1">Hieronder is een goede aanvulling op je studirect-api wiki. Ik splits het op in logische secties die je kan toevoegen per stuk. Deze structuur helpt om nieuwe developers snel op weg te helpen en het project overzichtelijk te houden.</p>
 <p class="p2"><span class="s2"><hr></span></p>
 <p class="p2"><span class="s2"><h2><b>Inhoudstafel</b></h2></span></p>
 <p class="p2"><span class="s2"><ol start="1"><li>
@@ -122,7 +117,7 @@ cd studirect-api</code></pre>
 <p class="p2"><span class="s1"><ul><li>
 <p class="p1">Authenticatie gebeurt voorlopig op basis van e-mail en wachtwoord.</p>
 </li><li>
-<p class="p1">Er wordt gebruik gemaakt van Laravel Sanctum of JWT (vermeld wat van toepassing is).</p>
+<p class="p1">Er wordt gebruik gemaakt van Laravel Sanctum.</p>
 </li><li>
 <p class="p1">Bedrijven krijgen een verificatiemail bij registratie.</p>
 </li><li>
@@ -203,19 +198,10 @@ AdminLog | admin_id, action, target_type, severity
 <p class="p1"><span class="s1"><hr></span></p>
 <p class="p1"><span class="s1"><h2><b>Toekomstige features</b></h2></span></p>
 <p class="p1"><span class="s1"><ul><li>
-<p class="p1">Real-time chat via WebSockets (bijv. Laravel Echo + Pusher)</p>
 </li><li>
 <p class="p1">Admin-dashboard</p>
-</li><li>
-<p class="p1">Notificatiesysteem</p>
-</li><li>
-<p class="p1">Automatische matching tussen student en bedrijf</p>
-</li></ul></span></p>
-<p class="p1"><span class="s1"><hr></span></p>
-<p class="p2">Laat het me weten als je dit ook in aparte <span class="s2">.md</span> bestanden of een gestructureerde Wiki-pagina wil indelen.</p>
 
 </body>
-</html>Hier is de volledige versie van je tekst zonder emojis, opgeschoond en netjes gestructureerd in Markdown-stijl. Je kan dit zo in je GitHub wiki of README.md plakken.
 
 ⸻
 
