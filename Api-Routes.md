@@ -1,297 +1,270 @@
-<html>
-<head>
+# Studirect API – Routes & Data Documentation
 
-</head>
-<body>
+_This is a technical overview, showing each API route, required input (POST/PUT/PATCH), and what is returned.  
+For the most current details or missing fields, check the controllers and models directly: [See all route code](https://github.com/nasrlol/studirect-api/search?q=route)._
 
-<p class="p1">Here’s a cleaned-up and more professional version of your documentation. I’ve preserved the structure and content, only refining formatting, grammar, consistency, and clarity where needed.</p>
-<p class="p2"><span class="s1"><hr></span></p>
-<p class="p2"><span class="s1"><h1><b>Studirect API – Routes &amp; Data Documentation</b></h1></span></p>
-<p class="p3"><br></p>
-<p class="p1"><i>This technical overview summarizes available API routes, required inputs, and return formats. For the most accurate and up-to-date information, refer directly to the controllers and models:</i><i></i></p>
-<p class="p1">🔗 <a href="https://github.com/nasrlol/studirect-api/search?q=route">View route code on GitHub</a></p>
-<p class="p2"><span class="s1"><hr></span></p>
-<p class="p2"><span class="s1"><h2><b>General Notes</b></h2></span></p>
-<p class="p2"><span class="s1"><ul><li>
-<p class="p1"><span class="s1">All requests must use </span>Content-Type: application/json<span class="s1">.</span></p>
-</li><li>
-<p class="p1">All responses are in JSON format.</p>
-</li><li>
-<p class="p1"><span class="s1">404</span> responses follow the format:</p>
-</li></ul></span></p>
+---
 
+## Students
 
-<pre><code>{ &quot;message&quot;: &quot;... not found&quot; }</code></pre>
+### GET `/students`
+**Returns:**  
+A list of all students.
+```json
+{
+  "data": [
+    {
+      "id": ...,
+      "first_name": "...",
+      "last_name": "...",
+      "email": "...",
+      "study_direction": "...",
+      "graduation_track": "...",
+      "interests": "...",
+      "job_preferences": "...",
+      "cv": "...",
+      "profile_complete": true|false,
+      "created_at": "...",
+      "updated_at": "..."
+      // ... (see Student model)
+    },
+    ...
+  ]
+}
+```
 
+### POST `/students`
+**Required JSON fields:**  
+- `first_name`: string, required
+- `last_name`: string, required
+- `email`: string, required, unique
+- `password`: string, required, min 8
+- `study_direction`: string, required
+- `graduation_track`: string, required
+- `interests`: string, optional, default `"Nog niet ingevuld"`
+- `job_preferences`: string, optional, default `"Nog niet ingevuld"`
+- `cv`: string, optional
+- `profile_complete`: boolean, optional, default `false`
 
-<p class="p1"><span class="s1"><ul><li>
-<p class="p1"><br></p>
-</li><li>
-<p class="p1">Field names match those in the corresponding Eloquent models.</p>
-</li><li>
-<p class="p1">Rate limits:</p>
-<p class="p2"><span class="s1"><ul><li>
-<p class="p1"><span class="s1">Most routes: </span><b>50 requests/min</b><b></b></p>
-</li><li>
-<p class="p1"><span class="s1">/appointments</span><span class="s2">: </span><b>200 requests/min</b></p>
-</li></ul></span></p>
-</li></ul></span></p>
-<p class="p1"><span class="s1"><hr></span></p>
-<p class="p1"><span class="s1"><h2><b>Students</b></h2></span></p>
-
-
-
-Method | Endpoint | Parameters | Returns
--- | -- | -- | --
-GET | /students | — | List of students
-POST | /students | JSON body (student) | Created student object
-GET | /students/{id} | id (URL) | Student object
-PUT | /students/{id} | id (URL), full JSON body | Updated student object
-PATCH | /students/{id} | id (URL), partial body | Partially updated object
-DELETE | /students/{id} | id (URL) | Deletion status message
-
-
-
-
-<p class="p1"><span class="s1"><h3><b>POST<span class="Apple-converted-space"> </span></b></h3><h3><b>/messages/send</b></h3></span></p>
-<p class="p2"><br></p>
-<p class="p3"><b>Required fields:</b><b></b></p>
-<p class="p1"><span class="s1"><ul><li>
-<p class="p1">sender_id<span class="s1">: int</span></p>
-</li><li>
-<p class="p1">sender_type<span class="s1">: string (e.g. </span>App\Models\Student<span class="s1">)</span></p>
-</li><li>
-<p class="p1">receiver_id<span class="s1">: int</span></p>
-</li><li>
-<p class="p1">receiver_type<span class="s1">: string</span></p>
-</li><li>
-<p class="p1"><span class="s1">content</span>: string</p>
-</li></ul></span></p>
-<p class="p2"><br></p>
-<p class="p3"><b>Returns:</b></p>
-
-
-<pre><code>{
-  &quot;message&quot;: &quot;Bericht verzonden.&quot;,
-  &quot;data&quot;: { ...message object... }
-}</code></pre>
-
-
-<p class="p1"><span class="s1"><h3><b>GET<span class="Apple-converted-space"> </span></b></h3><h3><b>/messages/conversation</b></h3></span></p>
-<p class="p2"><br></p>
-<p class="p3"><b>Required fields:</b><b></b></p>
-<p class="p1"><span class="s1"><ul><li>
-<p class="p1">user1_id<span class="s1">, </span>user2_id<span class="s1">: int</span></p>
-</li><li>
-<p class="p1">user1_type<span class="s1">, </span>user2_type<span class="s1">: string</span></p>
-</li></ul></span></p>
-<p class="p2"><br></p>
-<p class="p3"><b>Returns:</b></p>
-
-
-<pre><code>{ &quot;conversation&quot;: [ ...message objects... ] }</code></pre>
-
-
-<p class="p1"><span class="s1"><hr></span></p>
-<p class="p2"><i>For full route definitions, parameters, and validations, refer to the source:</i><i></i></p>
-<p class="p2">🔗 <a href="https://github.com/nasrlol/studirect-api/search?q=route">Browse all route code</a></p>
-
-</body>
-</html>Here’s a cleaned-up and more professional version of your documentation. I’ve preserved the structure and content, only refining formatting, grammar, consistency, and clarity where needed.
-
-⸻
-
-Studirect API – Routes & Data Documentation
-
-This technical overview summarizes available API routes, required inputs, and return formats. For the most accurate and up-to-date information, refer directly to the controllers and models:
-🔗 [View route code on GitHub](https://github.com/nasrlol/studirect-api/search?q=route)
-
-⸻
-
-General Notes
-	•	All requests must use Content-Type: application/json.
-	•	All responses are in JSON format.
-	•	404 responses follow the format:
-
-{ "message": "... not found" }
-
-
-	•	Field names match those in the corresponding Eloquent models.
-	•	Rate limits:
-	•	Most routes: 50 requests/min
-	•	/appointments: 200 requests/min
-
-⸻
-
-Students
-
-Method	Endpoint	Parameters	Returns
-GET	/students	—	List of students
-POST	/students	JSON body (student)	Created student object
-GET	/students/{id}	id (URL)	Student object
-PUT	/students/{id}	id (URL), full JSON body	Updated student object
-PATCH	/students/{id}	id (URL), partial body	Partially updated object
-DELETE	/students/{id}	id (URL)	Deletion status message
-
-POST /students
-
-Required fields:
-	•	first_name: string
-	•	last_name: string
-	•	email: unique email
-	•	password: string (min 8)
-	•	study_direction: string
-	•	graduation_track: string
-Optional fields:
-	•	interests: string (default: "Nog niet ingevuld")
-	•	job_preferences: string (default: "Nog niet ingevuld")
-	•	cv: string
-	•	profile_complete: boolean (default: false)
-
-Returns:
-
+**Returns:**  
+```json
 {
   "data": { ...student object... },
   "message": "Student created successfully"
 }
+```
 
+### GET `/students/{id}`
+**Returns:**  
+```json
+{ "data": { ...student object... } }
+```
+404 if not found.
 
-⸻
+### PUT/PATCH `/students/{id}`
+- PUT requires all fields (same as POST)
+- PATCH allows partial update
 
-Companies
+**Returns:**  
+Updated student object and message.
 
-Method	Endpoint	Parameters	Returns
-GET	/companies	—	List of companies
-POST	/companies	JSON body (company)	Created company object
-GET	/companies/{id}	id (URL)	Company object
-PUT	/companies/{id}	id (URL), full body	Updated company object
-PATCH	/companies/{id}	id (URL), partial body	Partially updated object
-DELETE	/companies/{id}	id (URL)	Deletion status message
+### DELETE `/students/{id}`
+**Returns:**  
+```json
+{ "message": "Student deleted successfully" }
+```
+404 if not found.
 
-POST /companies
+---
 
-Required fields:
-	•	name, email (unique), password (min 8), plan_type, booth_location
-Optional fields:
-	•	description, job_types, job_domain, photo, speeddate_duration, company_description, job_requirements, job_description
+## Companies
 
-Returns:
+### GET `/companies`
+**Returns:**
+```json
+{ "data": [ ...company objects... ] }
+```
 
-{
-  "data": { ...company object... },
-  "message": "Company created successfully"
-}
+### POST `/companies`
+**Required JSON fields:**  
+- `name`: string, required
+- `email`: string, required, unique
+- `password`: string, required, min 8
+- `plan_type`: string, required
+- `booth_location`: string, required
+- `description`, `job_types`, `job_domain`, `photo`, `speeddate_duration`, `company_description`, `job_requirements`, `job_description`: all optional (see Company model)
 
+**Returns:**
+```json
+{ "data": { ...company object... }, "message": "Company created successfully" }
+```
 
-⸻
+### GET `/companies/{id}`
+**Returns:**
+```json
+{ "data": { ...company object... } }
+```
+404 if not found.
 
-Appointments
+### PUT/PATCH `/companies/{id}`
+- PUT: all fields (see POST)
+- PATCH: partial update
 
-Method	Endpoint	Parameters	Returns
-GET	/appointments	—	List of appointments
-POST	/appointments	JSON body (appointment)	Created appointment object
-GET	/appointments/{id}	id (URL)	Appointment object
-PUT	/appointments/{id}	id, full body	Updated appointment
-DELETE	/appointments/{id}	id	Deletion status message
+**Returns:**  
+Updated company object and message.
 
-POST /appointments
+### DELETE `/companies/{id}`
+**Returns:**
+```json
+{ "message": "Company deleted successfully" }
+```
+404 if not found.
 
-Required fields:
-	•	student_id: int, must exist
-	•	company_id: int, must exist
-	•	time_slot: string
+---
 
-Returns:
+## Appointments
 
-{
-  "data": { ...appointment object... },
-  "message": "Appointment created successfully"
-}
+### GET `/appointments`
+**Returns:**
+```json
+{ "data": [ ...appointment objects... ] }
+```
 
+### POST `/appointments`
+**Required JSON fields:**  
+- `student_id`: int, required, must exist
+- `company_id`: int, required, must exist
+- `time_slot`: string, required
 
-⸻
+**Returns:**
+```json
+{ "data": { ...appointment object... }, "message": "Appointment created successfully" }
+```
 
-Connections
+### GET `/appointments/{id}`
+**Returns:**
+```json
+{ "data": { ...appointment object... } }
+```
+404 if not found.
 
-Method	Endpoint	Parameters	Returns
-GET	/connections	—	List of connections
-POST	/connections	JSON body	Created connection
-GET	/connections/{id}	id	Connection object
-PATCH	/connections/{id}	JSON body	Updated connection
-DELETE	/connections/{id}	id	Deletion status message
+### PUT `/appointments/{id}`
+**Required JSON fields:**  
+- `time_slot`: string, required
 
-POST /connections
+**Returns:**
+```json
+{ "data": { ...appointment object... }, "message": "Appointment updated successfully" }
+```
 
-Required fields:
-	•	student_id, company_id: int, must exist
-	•	status: boolean
+### DELETE `/appointments/{id}`
+**Returns:**
+```json
+{ "message": "Appointment deleted successfully" }
+```
+404 if not found.
 
-Returns:
+---
 
-{
-  "data": { ...connection object... },
-  "message": "Connection succesvol aangemaakt"
-}
+## Connections
 
+### GET `/connections`
+**Returns:**
+```json
+{ "data": [ ...connection objects... ] }
+```
 
-⸻
+### POST `/connections`
+**Required JSON fields:**  
+- `student_id`: int, required, must exist
+- `company_id`: int, required, must exist
+- `status`: boolean, required
 
-Admin Logs
+**Returns:**
+```json
+{ "data": { ...connection object... }, "message": "connection succesvol aangemaakt" }
+```
 
-Method	Endpoint	Parameters	Returns
-GET	/admin/logs	—	List of logs
+### GET `/connections/{id}`
+**Returns:**
+```json
+{ "data": { ...connection object... } }
+```
+404 if not found.
 
-Returns:
+### PATCH `/connections/{id}`
+**Required JSON fields:**  
+- `student_id`: int, required
+- `company_id`: int, required
+- `status`: boolean, required
 
-{
-  "data": [
-    {
-      "actor": "...",
-      "action": "...",
-      "target_type": "...",
-      "severity": "...",
-      ...
-    }
-  ]
-}
+**Returns:**
+```json
+{ "data": { ...connection object... }, "message": "connection succesvol bijgewerkt" }
+```
+404 if not found.
 
+### DELETE `/connections/{id}`
+**Returns:**
+```json
+{ "message": "Connection deleted" }
+```
+404 if not found.
 
-⸻
+---
 
-Messages
+## Admin Logs
 
-Method	Endpoint	Parameters	Returns
-POST	/messages/send	JSON body (message)	Send confirmation & object
-GET	/messages/conversation	Query/body params	Messages between 2 users
+### GET `/admin/logs`
+**Returns:**
+```json
+{ "data": [ { "actor": "...", "action": "...", "target_type": "...", "severity": "...", ... } ] }
+```
 
-POST /messages/send
+---
 
-Required fields:
-	•	sender_id: int
-	•	sender_type: string (e.g. App\Models\Student)
-	•	receiver_id: int
-	•	receiver_type: string
-	•	content: string
+## Messages
 
-Returns:
+### POST `/messages/send`
+**Required JSON fields:**  
+- `sender_id`: int, required
+- `sender_type`: string, required, e.g., 'App\Models\Student' or 'App\Models\Company'
+- `receiver_id`: int, required
+- `receiver_type`: string, required
+- `content`: string, required
 
-{
-  "message": "Bericht verzonden.",
-  "data": { ...message object... }
-}
+**Returns:**
+```json
+{ "message": "Bericht verzonden.", "data": { ...message object... } }
+```
 
-GET /messages/conversation
+### GET `/messages/conversation`
+**Required fields (query or body):**  
+- `user1_id`: int, required
+- `user1_type`: string, required
+- `user2_id`: int, required
+- `user2_type`: string, required
 
-Required fields:
-	•	user1_id, user2_id: int
-	•	user1_type, user2_type: string
-
-Returns:
-
+**Returns:**
+```json
 { "conversation": [ ...message objects... ] }
+```
 
+---
 
-⸻
+## Throttling
 
-For full route definitions, parameters, and validations, refer to the source:
-🔗 [Browse all route code](https://github.com/nasrlol/studirect-api/search?q=route)
+- Most endpoints are rate-limited to 50 requests per minute, except appointments (200/min).
+
+---
+
+## Notes
+
+- All POST/PUT/PATCH require a JSON body (`Content-Type: application/json`)
+- All responses are in JSON.
+- All endpoints return 404 with `{ "message": "... not found" }` if the resource does not exist.
+- Fields in returned objects match the model fields in the codebase.
+
+---
+
+_For more: [Browse the controllers/models](https://github.com/nasrlol/studirect-api)_
