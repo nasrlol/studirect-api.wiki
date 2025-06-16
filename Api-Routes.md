@@ -75,6 +75,15 @@ Updated student object and message.
 ```
 404 if not found.
 
+
+Example frontend usage:
+
+    Fetch: GET /api/students
+    Response contains 'next_cursor' (e.g., "eyJpZCI6MjB9")
+    To get the next page, frontend requests: GET /api/students?cursor=eyJpZCI6MjB9
+
+
+
 ---
 
 ## Companies
@@ -119,6 +128,16 @@ Updated company object and message.
 { "message": "Company deleted successfully" }
 ```
 404 if not found.
+
+
+Example frontend usage:
+
+    Fetch: GET /api/companies
+    Response contains 'next_cursor' (e.g., "eyJpZCI6MjB9")
+    To get the next page, frontend requests: GET /api/companies?cursor=eyJpZCI6MjB9
+
+
+
 
 ---
 
