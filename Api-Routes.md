@@ -221,6 +221,16 @@ Updated company object and message.
 { "data": [ { "actor": "...", "action": "...", "target_type": "...", "severity": "...", ... } ] }
 ```
 
+
+
+Example frontend usage:
+
+    Fetch: GET /api/logs
+    Response contains 'next_cursor' (e.g., "eyJpZCI6MjB9")
+    To get the next page, frontend requests: GET /api/logs?cursor=eyJpZCI6MjB9
+
+
+
 ---
 
 ## Messages
