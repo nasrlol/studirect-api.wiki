@@ -1,4 +1,4 @@
-<html><head></head><body><h1>/h1>
+<html><head></head><body>
 <p>Een Laravel-gebaseerde REST API voor het beheren van speeddates tussen studenten en bedrijven.</p>
 <hr>
 <h2>Inhoudstafel</h2>
