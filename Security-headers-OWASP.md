@@ -1,0 +1,1 @@
+https://owasp.org/www-project-secure-headers/ci/headers_add.json
