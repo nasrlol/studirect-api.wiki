@@ -1,5 +1,3 @@
-# Studirect API – Wiki Home
-
 Welkom bij de documentatie van de **Studirect API**. Deze API is ontwikkeld als onderdeel van een programmeerproject en vormt de backend voor het Studirect-platform. Op deze pagina vind je een overzicht van het project, de belangrijkste functionaliteiten, gebruikte technologieën, en links naar verdere documentatie.
 
 ---
