@@ -98,6 +98,10 @@ Handle 403 Forbidden responses | ✅ Yes | Happens if wrong role accesses route
 Use correct login endpoints | ❌ No | Already OK if unified /login is used
 Show role-specific views (e.g. admin UI) | ✅ Yes | If not already done
 
+if (user.role !== 'admin') {
+  navigate('/unauthorized'); // or back to home
+}
+
 
 <hr>
 <p>Let me know if you want help refactoring an example frontend <code>fetch()</code> call or adding role checks to the UI.</p></body></html>
