@@ -1,1 +1,0 @@
-https://dyrynda.com.au/blog/partial-model-updates-in-laravel
