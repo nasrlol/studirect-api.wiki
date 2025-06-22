@@ -75,3 +75,5 @@ Voor overige onderwerpen, zie het volledige menu.
 - [PHP officiële documentatie](https://www.php.net/docs.php)
 - [OWASP Security Practices](https://owasp.org/www-project-top-ten/)
 - [Composer](https://getcomposer.org/)
+- [ChatGPT](https://chatgpt.com/)
+- [Copilot](https://github.com/copilot)
