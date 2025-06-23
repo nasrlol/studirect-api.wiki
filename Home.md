@@ -4,7 +4,6 @@ Welkom bij de documentatie van de **Studirect API**. Deze API is ontwikkeld als 
 
 ## Inhoud
 
-- [Overzicht](#overzicht)
 - [Belangrijkste functionaliteiten](#belangrijkste-functionaliteiten)
 - [Gebruikte technologieën](#gebruikte-technologieën)
 - [Snelstart](#snelstart)
@@ -13,20 +12,15 @@ Welkom bij de documentatie van de **Studirect API**. Deze API is ontwikkeld als 
 
 ---
 
-## Overzicht
-
-De Studirect API biedt endpoints voor authenticatie, gebruikersbeheer, bestandsuploads, en meer. Het is gebouwd met een focus op veiligheid, schaalbaarheid en onderhoudbaarheid.
-
----
-
 ## Belangrijkste functionaliteiten
 
 - Gebruikersregistratie en -authenticatie (inclusief role-based access control)
-- Bestanden uploaden en beheren
 - Match functionaliteit voor studenten en bedrijven
 - Beveiligingsmaatregelen zoals CORS, login throttling, en beveiligde routes
 - Ondersteuning voor pagination en PATCH-updates
-- Profielbeheer, inclusief profielfoto’s
+- Profielbeheer
+- Chat functie tussen bedrijven en studenten
+- Bedrijven vinden op basis van kaart locatie
 
 ---
 
