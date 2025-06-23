@@ -71,3 +71,8 @@ Voor overige onderwerpen, zie het volledige menu.
 - [Composer](https://getcomposer.org/)
 - [ChatGPT](https://chatgpt.com/)
 - [Copilot](https://github.com/copilot)
+
+---
+
+## ERD
+
